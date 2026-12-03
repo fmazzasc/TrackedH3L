@@ -1,0 +1,67 @@
+# Hypertriton corrected pT spectrum (tracked and all found), same template as
+# tracking_efficiency_h3l.yaml. All paths are relative to this YAML file.
+output: ../results/h3l/cross_section_cent0_10.root
+pt_edges: [2, 3, 4, 6, 10]
+tracked_column: fTrackedClSize
+cuts:
+  - "hypCosPA > 0.9995"
+  - "fNSigmaHe > -3"
+  - "fAvgClusterSizeHe > 3"
+  - "fTpcSignalPi < 1000"
+
+# Centrality class, applied to data candidates, MC generated and MC reconstructed.
+# The same interval is integrated in the event-counter histogram.
+centrality:
+  column: fCentralityFT0C
+  range: [0, 10]
+
+# Corrections: d2N/(dy dpT) = S / (N_ev * BR * Dy * DpT * eff * matter_antimatter_factor)
+corrections:
+  # Centrality distribution of selected events, filled by hyper-reco-task after
+  # the full event selection (last bin of hyper-reco-task/hEvents).
+  event_counter_file: ../inputs/h3l/data/AnalysisResults.root
+  event_counter: hyper-reco-task/hCentFT0C
+  branching_ratio: 0.25
+  # |y_gen| < rapidity_max  ->  Dy = 2 * rapidity_max
+  rapidity_max: 1.0
+  # Matter + antimatter are summed in data and MC: divide by 2 -> per-species yield.
+  matter_antimatter_factor: 2.0
+
+data:
+  legend_label: "Data - PbPb25_pass1"
+  input: ../inputs/h3l/data/AO2D.root
+  tree: O2hypcands
+  he3_cluster_sizes_column: fItsClusterSizesHe
+  fit:
+    fit_annotations: true
+    min_entries: 1
+    background: pol2
+    mass: 2.992
+    mean_half_width: 0.003
+    mass_range: [2.96, 3.04]
+    mass_bins: 80
+    sigma: [0.002, 0.0005, 0.003]
+    min_signal_significance: 2.0
+
+mc:
+  legend_label: "MC - 26e6_g4list"
+  input: ../inputs/h3l/mc/AO2D.root
+  tree: O2mchypcands
+  generated_pt_column: fGenPt
+  generated_mass: 2.99131
+  two_body_column: fIsTwoBodyDecay
+  signal_column: fIsSignal
+  # Generated mothers are counted only in collisions passing the event selection,
+  # so that they match the data event normalisation.
+  event_selection_column: fIsSurvEvSel
+  he3_cluster_sizes_column: fItsClusterSizesHe
+  # Exclude generated-only rows, without selecting on MC signal truth.
+  reco_column: fIsReco
+  # Only used by read_config; MC is not fitted here (truth-matched counting).
+  fit:
+    min_entries: 1
+    background: none
+    mass: 2.99131
+    mass_range: [2.96, 3.04]
+    mass_bins: 80
+    sigma: [0.002, 0.0003, 0.010]

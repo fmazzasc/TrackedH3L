@@ -1,0 +1,6 @@
+# Input AO2D / AnalysisResults (data and MC)
+inputs/
+# Generated outputs
+results/
+__pycache__/
+*.pyc

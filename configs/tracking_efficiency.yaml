@@ -1,0 +1,36 @@
+input: ../inputs/xi_omega/AO2D.root
+output: ../results/xi_omega/tracking_efficiency.root
+analysis_results: ../inputs/xi_omega/AnalysisResults.root
+event_counter: eventselection-run3/eventselection/hColCounterAcc
+# Fraction of nontracked candidates retained in the AO2D.
+nontracked_sampling_fraction: 0.01
+trees:
+  tracked: O2npcasctable
+  nontracked: O2npcasctablent
+pt_column: fCascPt
+pt_edges: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]
+# RDataFrame C++ filter expressions, applied to both samples.
+common_cuts:
+  - "abs(fProtonEta) < 0.9 && abs(fPionEta) < 0.9 && abs(fBachEta) < 0.9"
+  - "fCascCosPA > 0.995 && fV0CosPA > 0.995"
+  - "fCascRadius > 0.5 && fV0Radius > 1.0"
+  - "fCascDCADaughters < 1.0 && fV0DCADaughters < 1.0"
+  - "abs(fProtonTPCNSigma) < 5 && abs(fPionTPCNSigma) < 5"
+species:
+  xi:
+    mass_column: fMassXi
+    mass: 1.32171
+    mass_range: [1.29, 1.35]
+    mass_bins: 120
+    sigma: [0.002, 0.0003, 0.010]
+    cuts:
+      - "abs(fBachPionTPCNSigma) < 5"
+  omega:
+    mass_column: fMassOmega
+    mass: 1.67245
+    mass_range: [1.64, 1.71]
+    mass_bins: 140
+    sigma: [0.002, 0.0003, 0.012]
+    cuts:
+      - "abs(fBachKaonTPCNSigma) < 5"
+      - "abs(fMassXi - 1.32171) > 0.008"
