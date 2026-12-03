@@ -141,6 +141,7 @@ def draw_spectra(output, spectra, edges, cent_cfg, label, png_path):
     axis.SetMaximum(max(positive) * 10 if positive else 1.)
     axis.GetYaxis().SetTitleOffset(1.9)
     axis.GetXaxis().SetLabelSize(0.)
+    axis.SetStats(0)
     axis.Draw("AXIS")
     legend = ROOT.TLegend(0.50, 0.68, 0.90, 0.88)
     legend.SetBorderSize(0)
@@ -156,6 +157,7 @@ def draw_spectra(output, spectra, edges, cent_cfg, label, png_path):
         histogram.SetMarkerColor(color)
         histogram.SetLineColor(color)
         histogram.SetLineWidth(2)
+        histogram.SetStats(0)
         histogram.Draw("E1 SAME")
         legend.AddEntry(histogram, title, "lep")
     legend.Draw()
@@ -175,6 +177,7 @@ def draw_spectra(output, spectra, edges, cent_cfg, label, png_path):
         ax.SetLabelSize(label_size)
     ratio.GetYaxis().SetTitleOffset(0.85)
     ratio.GetYaxis().SetNdivisions(505)
+    ratio.SetStats(0)
     ratio.Draw("E1")
     unity = ROOT.TLine(edges[0], 1., edges[-1], 1.)
     unity.SetLineStyle(2)
@@ -253,6 +256,7 @@ def main():
             spectrum = ROOT.TH1D(f"hSpectrum_{sample}",
                                  ";p_{T} (GeV/c);1/N_{ev} d^{2}N/(dy dp_{T}) (GeV/c)^{-1}",
                                  len(edges) - 1, edges)
+            spectrum.SetStats(0)
             eff_hist = efficiency[f"hEff_{sample}"]
             for i in range(1, len(edges)):
                 s = signals[signal_name].GetBinContent(i)
